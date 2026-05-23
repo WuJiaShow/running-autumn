@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>疾風山徑：秋意控風版 v2.1</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入自訂樣式 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+    
+    <!-- UI 資訊層 -->
+    <div id="ui-layer">
+        <div class="flex gap-10">
+            <div class="stat-group">
+                <span class="stat-label">救助芒花數</span>
+                <span id="rescued-count" class="stat-val text-amber-300">0</span>
+            </div>
+            <div class="stat-group">
+                <span class="stat-label">行駛距離</span>
+                <span id="score" class="stat-val">0</span>
+            </div>
+        </div>
+        <div class="stat-group text-right">
+            <span class="stat-label">風速等級</span>
+            <span id="speed-val" class="stat-val text-red-400">秋分</span>
+        </div>
+    </div>
+
+    <!-- 虛擬搖桿控制鈕 (手機專用) -->
+    <div id="controls">
+        <div id="btn-left" class="ctrl-btn">
+            <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
+        </div>
+        <div class="ctrl-column">
+            <div id="btn-up" class="ctrl-btn">
+                <svg viewBox="0 0 24 24"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg>
+            </div>
+            <div id="btn-down" class="ctrl-btn">
+                <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+            </div>
+        </div>
+        <div id="btn-right" class="ctrl-btn">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+        </div>
+    </div>
+
+    <!-- 初始開始畫面 -->
+    <div id="overlay">
+        <h1 class="text-6xl font-black mb-5 text-white tracking-tighter">感受秋天芒花之美</h1>
+        <p class="text-xl mb-10 text-amber-200 font-bold">上鍵跳躍、下鍵速降！避開致命氣流。</p>
+        <button id="start-btn" class="btn">開始挑戰</button>
+    </div>
+
+    <!-- 遊戲結束結算畫面 -->
+    <div id="summary-overlay">
+        <div class="summary-card">
+            <h2 id="summary-header" class="summary-title">航行終結</h2>
+            <div class="summary-item"><span>總飛行距離</span><span id="final-dist" class="text-white">0 m</span></div>
+            <div class="summary-item"><span>成功救助</span><span id="final-rescued" class="text-amber-300">0</span></div>
+            <div id="rank-display" class="text-4xl font-black mt-5 mb-10">山徑旅人</div>
+            <button id="restart-btn" class="btn w-full">再次啟程</button>
+        </div>
+    </div>
+</div>
+
+<!-- 引入遊戲邏輯 JS -->
+<script src="game.js"></script>
+</body>
+</html>
